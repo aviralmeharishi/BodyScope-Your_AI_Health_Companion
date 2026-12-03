@@ -1,57 +1,115 @@
+<div align="center">
+
 # 💪 BodyScope
 
-**Tumhara BMI, tumhari aadatein kis taraf le ja rahi hain, aur kya badlo.**
+**Know where you stand. See where your habits are taking you. Change what matters most.**
 
-### 👉 [Open the live app: bodyscope.streamlit.app](https://bodyscope.streamlit.app/)
+<a href="https://bodyscope.streamlit.app/"><img src="https://img.shields.io/badge/▶%20Try%20the%20live%20app-bodyscope.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Try the live app"></a>
 
-[![Live app](https://img.shields.io/badge/Live%20app-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://bodyscope.streamlit.app/)
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikitlearn&logoColor=white)
-![Gemini](https://img.shields.io/badge/AI%20advice-Gemini-4285F4?logo=googlegemini&logoColor=white)
+<br><br>
 
-[![BodyScope screenshot](assets/screenshot.png)](https://bodyscope.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-AI%20advice-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
 
-## What it tells you
+<br>
 
-1. **Where you are today.** Your BMI and its group (Underweight, Healthy, Overweight, Obese, Severely Obese), straight from the formula.
-2. **Where your habits point.** A model that looks only at your lifestyle (food, water, exercise, screen time, travel, family history), not your height or weight, and says how often people with habits like yours were overweight or heavier. If your weight is fine but your habits point the other way, the app tells you.
-3. **What to change first.** The app tries one change at a time (more exercise, less fried food, more vegetables …) and ranks them by how much they lower that number for you.
-4. **Advice in your language.** Gemini turns the above into short, practical tips in Hinglish, Hindi, English or Gujarati.
+<a href="https://bodyscope.streamlit.app/"><img src="assets/screenshot.png" alt="BodyScope app" width="100%"></a>
 
-Nothing you type is saved anywhere.
+</div>
 
-## The model
+---
 
-- **Data:** [UCI "Estimation of obesity levels based on eating habits and physical condition"](https://archive.ics.uci.edu/dataset/544) (Mexico, Peru, Colombia). The raw file has 10,310 rows, but most are repeats; after removing them, **2,638 people** are left. Without this step the same person sits in both train and test and the score looks almost perfect.
-- **Question it answers:** with these habits, is this person overweight or heavier? (yes / no)
-- **Model:** gradient boosting with common-sense rules built in. More exercise, more vegetables, more water or tracking calories can only lower the chance; more junk food, snacking, alcohol, screen time or a family history can only raise it. Without these rules the model learned odd patterns from the data, like "drinking more water raises weight".
-- **Score on 20% held-out data:** accuracy **84.5%**, ROC-AUC **0.91** (`model/scores.json`).
+## ✨ What it does
 
-## Project structure
+| | Step | What you get |
+|:-:|---|---|
+| 📏 | **Where you are** | Your BMI and its group, from the formula: Underweight, Healthy, Overweight, Obese or Severely Obese. |
+| 🧭 | **Where your habits point** | A model that reads only your lifestyle (food, water, exercise, screen time, travel, family history) and tells you how often people with habits like yours were overweight or heavier. |
+| 🎯 | **What to change first** | Every habit is changed one at a time and ranked by how much it lowers that number, for you specifically. |
+| 🗣️ | **Advice in your language** | Gemini turns your result into short, practical tips in Hinglish, Hindi, English or Gujarati. |
+
+> 🔒 **Private by design.** Nothing you enter is stored. Your answers are used once and gone when you close the page.
+
+---
+
+## 🧠 The model
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**The question it answers**
+With these habits, is this person overweight or heavier?
+
+**What it sees**
+Lifestyle only. Height and weight are left out on purpose, because BMI already covers them.
+
+**Common-sense rules built in**
+More exercise, vegetables or water can only lower the chance. More junk food, snacking, alcohol or screen time can only raise it.
+
+</td>
+<td width="50%" valign="top">
+
+**Score on held-out data**
+
+| Metric | Value |
+|---|---:|
+| Accuracy | **84.5%** |
+| ROC-AUC | **0.91** |
+| People in data | **2,638** |
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Two things I found while building it</b></summary>
+<br>
+
+**1. The dataset repeats itself.** The [UCI obesity dataset](https://archive.ics.uci.edu/dataset/544) has 10,310 rows, but only 2,638 unique people. Before removing the repeats, the score looked almost perfect, because the same person sat in both the training and the test set.
+
+**2. Raw models learn strange things.** Without the common-sense rules, the model said that drinking more water *raises* weight. The rules keep its advice sensible without hurting accuracy much.
+
+</details>
+
+---
+
+## 🗂️ Inside the repo
 
 ```
-app_deployement.py   the Streamlit app
-helpers.py           BMI, data cleaning, model input, what-if (shared by app and training)
-train.py             cleans the data, trains, saves model/habits_model.pkl
+app_deployement.py   Streamlit app
+helpers.py           BMI, data cleaning, model input, what-if
+train.py             cleans the data, trains, saves the model
 model/               trained model + scores
 data/obesity.csv     raw dataset
 assets/              screenshot
 ```
 
-## Run it yourself
+## 🚀 Run it locally
 
 ```bash
 pip install -r requirements.txt
 streamlit run app_deployement.py
-python train.py        # to retrain the model
 ```
 
-## Limits
-
-- The data comes from three Latin American countries, not India, so treat the habits number as a rough signal, not a verdict.
-- BMI does not see muscle vs fat, so a fit, muscular person can show as Overweight.
-- This is a learning project, not medical advice. See [Disclaimer.md](Disclaimer.md).
+Retrain the model anytime with `python train.py`.
 
 ---
 
-Made by **Aviral Meharishi** · [LinkedIn](https://www.linkedin.com/in/aviralmeharishi/) · aviralmeharishi@gmail.com
+## ⚠️ Good to know
+
+- The data comes from Mexico, Peru and Colombia, not India. Read the habits number as a signal, not a verdict.
+- BMI can't tell muscle from fat, so a muscular person may show as Overweight.
+- BodyScope is a learning project, not medical advice. See [Disclaimer](Disclaimer.md).
+
+<div align="center">
+
+<br>
+
+Made with ❤️ by **Aviral Meharishi**
+
+[LinkedIn](https://www.linkedin.com/in/aviralmeharishi/) · [GitHub](https://github.com/aviralmeharishi) · aviralmeharishi@gmail.com
+
+</div>

@@ -1,7 +1,4 @@
-scikit-learn
-streamlit
-pandas
-pickle-mixin
-google-generativeai
-sqlalchemy
-mysql-connector-python
+streamlit>=1.40
+scikit-learn==1.9.1
+pandas>=2.2
+google-genai>=1.0

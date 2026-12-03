@@ -4,6 +4,8 @@
 
 **Know where you stand. See where your habits are taking you. Change what matters most.**
 
+### 🚀 Live app: [bodyscope.streamlit.app](https://bodyscope.streamlit.app/)
+
 <a href="https://bodyscope.streamlit.app/"><img src="https://img.shields.io/badge/▶%20Try%20the%20live%20app-bodyscope.streamlit.app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Try the live app"></a>
 
 <br><br>
@@ -18,6 +20,10 @@
 <a href="https://bodyscope.streamlit.app/"><img src="assets/screenshot.png" alt="BodyScope app" width="100%"></a>
 
 </div>
+
+> [!TIP]
+> ### 🚀 Live app → **[bodyscope.streamlit.app](https://bodyscope.streamlit.app/)**
+> Open it in your browser, no install needed.
 
 ---
 
